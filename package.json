@@ -1,0 +1,72 @@
+{
+  "name": "@justyannicc/evlog-iii",
+  "version": "0.1.0",
+  "description": "evlog for iii workers: one wide event per function invocation, sent to the engine in the invocation's trace.",
+  "license": "MIT",
+  "keywords": [
+    "evlog",
+    "iii",
+    "iii-sdk",
+    "logging",
+    "wide-events",
+    "observability"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JustYannicc/evlog-iii.git"
+  },
+  "homepage": "https://github.com/JustYannicc/evlog-iii#readme",
+  "bugs": {
+    "url": "https://github.com/JustYannicc/evlog-iii/issues"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "ultracite check src tests scripts vitest.config.ts oxlint.config.ts oxfmt.config.ts",
+    "format": "ultracite fix src tests scripts vitest.config.ts oxlint.config.ts oxfmt.config.ts",
+    "check:package": "node scripts/check-package.mjs",
+    "changeset": "changeset",
+    "release": "npm publish --access public --provenance",
+    "prepack": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@iii-dev/helpers": ">=0.27.1 <0.29.0",
+    "evlog": "^2.39.0",
+    "iii-sdk": ">=0.27.1 <0.29.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@gdp-ts/core": "0.1.0",
+    "@iii-dev/helpers": "0.28.0",
+    "@types/node": "24.12.4",
+    "@types/ws": "8.18.2",
+    "evlog": "2.40.1",
+    "iii-sdk": "0.28.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2",
+    "ultracite": "8.3.2",
+    "vitest": "5.1.2",
+    "ws": "8.23.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}
